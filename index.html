@@ -1,0 +1,900 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Robin Oval, structural engineer and assistant professor at Ecole des Ponts. Practice, research, teaching and publications.">
+<title>Robin Oval</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout concept: a drafting sheet. Cool paper, ink type, and the two working colours of graphic statics (red for compression, blue for tension). Three pages swap on the URL hash. */
+:root{
+  --paper:#F5F8FA; --surface:#FFFFFF; --ink:#15202A; --ink-soft:#495866; --line:#D6DFE5;
+  --comp:#B83A22; --tens:#285A9C;
+  --comp-tint:rgba(184,58,34,.11); --tens-tint:rgba(40,90,156,.12);
+  --display:"Newsreader",Georgia,"Times New Roman",serif;
+  --body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0E151B; --surface:#151E26; --ink:#E7EDF1; --ink-soft:#9CAAB6; --line:#26323C;
+    --comp:#F0805F; --tens:#7DB2EC;
+    --comp-tint:rgba(240,128,95,.16); --tens-tint:rgba(125,178,236,.16);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0E151B; --surface:#151E26; --ink:#E7EDF1; --ink-soft:#9CAAB6; --line:#26323C;
+  --comp:#F0805F; --tens:#7DB2EC;
+  --comp-tint:rgba(240,128,95,.16); --tens-tint:rgba(125,178,236,.16);
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--tens);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--tens);outline-offset:2px}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance}
+p{margin:0}
+ul,ol,dl{margin:0;padding:0}
+figure{margin:0}
+figcaption{font:400 11.5px/1.45 var(--mono);color:var(--ink-soft);margin-top:8px}
+.eyebrow{font:500 12px/1.4 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--ink-soft)}
+
+/* header */
+.site{border-bottom:1px solid var(--line)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 32px;padding-block:18px}
+.brand{text-decoration:none;color:var(--ink);display:flex;flex-direction:column}
+.brand-name{font:500 23px/1.1 var(--display)}
+.brand-sub{font:400 11px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin-top:4px}
+nav{display:flex;flex-wrap:wrap;gap:0 26px}
+nav a{font:500 12px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--ink-soft);text-decoration:none;padding:12px 0;border-bottom:2px solid transparent}
+nav a:hover{color:var(--ink)}
+nav a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--comp)}
+
+/* about */
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:40px 56px;align-items:center;padding-block:56px 52px}
+.hero h1{font-size:clamp(36px,5.2vw,60px);line-height:1.04;letter-spacing:-.015em;font-weight:350;margin:14px 0 22px}
+.lead{font-size:18px;line-height:1.62;max-width:62ch}
+.lead + .lead{margin-top:14px;color:var(--ink-soft);font-size:16.5px}
+.links{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;font:500 13px/1.4 var(--mono)}
+.hero .art{max-width:440px;margin-inline:auto}
+
+.block{border-top:1px solid var(--line);padding-block:48px}
+.split{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px 56px}
+.block h2{font-size:30px;line-height:1.15}
+.sec-head{margin-bottom:26px}
+
+.facts{display:grid;grid-template-columns:130px minmax(0,1fr);gap:0 24px}
+.facts dt{font:500 11.5px/1.6 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);padding:14px 0;border-top:1px solid var(--line)}
+.facts dd{margin:0;padding:11px 0;border-top:1px solid var(--line)}
+.facts dd:last-child,.facts dt:last-of-type{border-bottom:0}
+.sub{font:500 11.5px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin:34px 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none}
+.chips li{font:400 12.5px/1 var(--mono);border:1px solid var(--line);padding:8px 10px;border-radius:2px;background:var(--surface)}
+.recog{list-style:none;border-top:1px solid var(--line)}
+.recog li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.5}
+.recog .y{font:500 12px/1.7 var(--mono);color:var(--comp)}
+
+.path{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;border-top:1px solid var(--line)}
+.path li{padding:18px 22px 22px 0;border-bottom:1px solid var(--line)}
+.path .when{font:500 12px/1.4 var(--mono);color:var(--comp);letter-spacing:.06em}
+.path .where{font:500 20px/1.25 var(--display);margin:6px 0 4px}
+.path .what{font-size:14.5px;line-height:1.5;color:var(--ink-soft)}
+
+.statement{font:300 clamp(23px,2.7vw,31px)/1.32 var(--display);letter-spacing:-.005em;max-width:34em;text-wrap:pretty}
+.principles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;margin-top:40px}
+.principles div{border-top:2px solid var(--ink);padding-top:14px}
+.principles h3{font-size:22px;line-height:1.2;margin-bottom:8px}
+.principles p{font-size:15px;line-height:1.55;color:var(--ink-soft)}
+
+/* shared page heads */
+.page-head{padding-block:52px 30px}
+.page-head h1{font-size:clamp(34px,4.6vw,52px);line-height:1.06;font-weight:350;letter-spacing:-.012em;margin-top:12px}
+.page-head p{max-width:62ch;margin-top:14px;color:var(--ink-soft);font-size:17px}
+
+/* research mosaic */
+.mosaic{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;padding-bottom:40px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:3px;display:flex;flex-direction:column;min-width:0}
+.s7{grid-column:span 7}
+.s5{grid-column:span 5}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
+.pair figure{background:var(--paper);padding:12px 12px 10px;min-width:0}
+.tile-body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1;min-width:0}
+.tile h3{font-size:26px;line-height:1.15}
+.tile-body p{font-size:15.5px;line-height:1.55}
+.proj{list-style:none;margin-top:auto;border-top:1px solid var(--line)}
+.proj li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.4}
+.proj li:last-child{border-bottom:0;padding-bottom:0}
+.proj .y{font:500 12px/1.6 var(--mono);color:var(--comp)}
+.tile-body .proj{margin-top:10px}
+.code-strip{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding-block:22px 12px;border-top:1px solid var(--line)}
+.code-strip a{font:500 13px/1 var(--mono);padding:9px 12px;border:1px solid var(--line);border-radius:2px;background:var(--surface);text-decoration:none}
+.code-strip a:hover{border-color:var(--tens)}
+.note{font:400 12px/1.5 var(--mono);color:var(--ink-soft);padding-bottom:56px}
+
+/* drawings */
+.art svg{display:block;width:100%;height:auto}
+.art .k,.art .c,.art .t{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.art .k{stroke:var(--ink-soft)}
+.art .c{stroke:var(--comp)}
+.art .t{stroke:var(--tens)}
+.art .fc{fill:var(--comp-tint)}
+.art .ft{fill:var(--tens-tint)}
+.art .fs{fill:var(--surface)}
+.art .fk{fill:var(--line)}
+.art .dc{fill:var(--comp)}
+.art .dt{fill:var(--tens)}
+
+/* publications */
+.controls{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding-block:18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:500 12px/1 var(--mono);letter-spacing:.03em;padding:10px 12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:2px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.seg button span{opacity:.7;margin-left:7px;font-variant-numeric:tabular-nums}
+.search{font:400 14px/1.2 var(--body);padding:10px 12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:2px;width:min(100%,300px)}
+.search::placeholder{color:var(--ink-soft)}
+.count{font:400 12px/1.4 var(--mono);color:var(--ink-soft);padding-block:14px 0}
+.year{display:grid;grid-template-columns:96px minmax(0,1fr);gap:0 24px;padding-block:26px 4px;border-bottom:1px solid var(--line)}
+.year>h2{font:300 34px/1 var(--display);font-variant-numeric:tabular-nums}
+.pubs{list-style:none}
+.pub{padding-bottom:22px}
+.au{font-size:13.5px;line-height:1.5;color:var(--ink-soft)}
+.au strong{color:var(--ink);font-weight:600}
+.ti{font:500 18.5px/1.3 var(--display);margin:4px 0;text-wrap:pretty}
+.ve{font-size:14px;line-height:1.45;color:var(--ink-soft);font-style:italic}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:7px;font:500 11.5px/1.4 var(--mono)}
+.tag{letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);border:1px solid var(--line);padding:3px 6px;border-radius:2px}
+.empty{padding-block:40px;color:var(--ink-soft)}
+.pub-end{padding-bottom:56px}
+
+/* ledgers (practice, teaching) */
+.pubhead{border-top:1px solid var(--line);padding-block:48px 24px;margin-top:8px}
+.pubhead h2{font-size:clamp(28px,3.6vw,40px);line-height:1.1;font-weight:350;letter-spacing:-.01em;margin-top:10px}
+.pubhead p{max-width:62ch;margin-top:12px;color:var(--ink-soft)}
+.ledger{list-style:none;border-top:1px solid var(--line)}
+.ledger li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 20px;padding:14px 0;border-bottom:1px solid var(--line)}
+.ledger .yr{font:500 12px/1.9 var(--mono);color:var(--comp);font-variant-numeric:tabular-nums}
+.ledger .lt{font:500 19px/1.3 var(--display)}
+.ledger .lv{font:500 11px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);border:1px solid var(--line);border-radius:2px;padding:3px 5px;margin-left:8px;white-space:nowrap;vertical-align:2px}
+.ledger .lm{font-size:14.5px;line-height:1.5;color:var(--ink-soft);margin-top:3px}
+.lm-p{font-size:15px;line-height:1.6;color:var(--ink-soft);max-width:66ch}
+.block .lead{max-width:66ch;font-size:17px}
+details.more{margin-top:14px}
+details.more summary{cursor:pointer;font:500 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:12px 0;list-style:none;color:var(--tens)}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::before{content:"+ "}
+details.more[open] summary::before{content:"− "}
+details.more summary:focus-visible{outline:2px solid var(--tens);outline-offset:2px}
+
+/* footer */
+.foot{border-top:1px solid var(--line);margin-top:8px}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;padding-block:26px 34px;font:400 12px/1.6 var(--mono);color:var(--ink-soft)}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .split{grid-template-columns:minmax(0,1fr)}
+  .s7,.s5{grid-column:1/-1}
+  .path{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .principles{grid-template-columns:minmax(0,1fr);gap:26px}
+}
+@media (max-width:560px){
+  .facts{grid-template-columns:minmax(0,1fr)}
+  .facts dt{padding:14px 0 0}
+  .facts dd{border-top:0;padding:2px 0 12px}
+  .path{grid-template-columns:minmax(0,1fr)}
+  .year{grid-template-columns:minmax(0,1fr);gap:8px}
+  .ledger li{grid-template-columns:minmax(0,1fr);gap:2px}
+  .tile-body{padding:18px 16px 20px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="#about"><span class="brand-name">Robin Oval</span><span class="brand-sub">Structural design · Ecole des Ponts</span></a>
+    <nav aria-label="Pages">
+      <a href="#about" data-page="about">About</a>
+      <a href="#practice" data-page="practice">Practice</a>
+      <a href="#research" data-page="research">Research</a>
+      <a href="#teaching" data-page="teaching">Teaching</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ABOUT -->
+<section class="page" data-page="about">
+  <div class="wrap hero">
+    <div>
+      <span class="eyebrow">Assistant professor · Civil engineering and construction</span>
+      <h1>Structural topology for circular and digital construction</h1>
+      <p class="lead">Robin Oval is a structural engineer and researcher who works on the topology of structures. He has studied and worked at Ecole des Ponts, ETH Zurich, the University of Cambridge, Princeton University and TU Delft, and is now an assistant professor in structural design at the École Nationale des Ponts et Chaussées. His work combines generative design, constrained optimisation, robotic fabrication and augmented craft, with a focus on spanning structures such as gridshells, shells, vaults and floors.</p>
+      <p class="lead">Today he explores generative design methods and digital construction technologies that make advanced topology accessible to designers and builders.</p>
+      <div class="links">
+        <a href="https://scholar.google.com/citations?user=a37OUJoAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar ↗</a>
+        <a href="#publications">Publications</a>
+        <a href="https://orcid.org/0000-0002-9701-9853" target="_blank" rel="noopener">ORCID ↗</a>
+        <a href="https://www.linkedin.com/in/robinoval/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="https://github.com/robin-oval" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+    <figure>
+      <div class="art" data-art="hero"></div>
+      <figcaption>Force network over a square plan. Members thicken toward the diagonals, as in a groin vault. Illustration.</figcaption>
+    </figure>
+  </div>
+
+  <div class="block">
+    <div class="wrap split">
+      <h2>Profile</h2>
+      <div>
+        <dl class="facts">
+          <dt>Position</dt><dd>Assistant professor in structural design, Department of Civil Engineering and Construction. Academic coordinator of the department since April 2025.</dd>
+          <dt>Laboratory</dt><dd>Laboratoire Navier, Architected Materials and Structures Group. École Nationale des Ponts et Chaussées, Institut Polytechnique de Paris, Champs-sur-Marne, France.</dd>
+          <dt>Education</dt><dd>PhD, Université Paris-Est (2019), carried out jointly at Navier Lab and the Block Research Group at ETH Zurich. Master of Engineering in Civil Engineering and Construction, Ecole des Ponts ParisTech (2012–2016), with a double curriculum in Architecture and Structures at the École d'Architecture de Paris-Est.</dd>
+          <dt>Teaching</dt><dd>Funicular form finding and computational structural design at Ecole des Ponts. Earlier courses at TU Delft, the University of Cambridge and ETH Zurich.</dd>
+          <dt>Advising</dt><dd>Doctoral students at TU Delft, Princeton, Cambridge, Ecole des Ponts and ETH Zurich, working on reconfigurable modular structures, robotic assembly of shells, concrete shells as building slabs and earth vaults printed without support. Master's and bachelor's projects at the Ponts, TU Delft, Princeton and Cambridge.</dd>
+          <dt>Network</dt><dd>Member of IASS working groups on Structural Morphology and on Architectural Geometry, and of IASA. Invited talks at universities and practices in Europe, North America and Japan.</dd>
+          <dt>Contact</dt><dd><a href="mailto:robin.oval@enpc.fr">robin.oval@enpc.fr</a></dd>
+        </dl>
+        <p class="sub">Keywords</p>
+        <ul class="chips">
+          <li>lightweight structures</li><li>structural design</li><li>structural patterns</li><li>geometry &amp; topology</li><li>digital construction</li><li>circular construction</li>
+        </ul>
+        <p class="sub">Recognition</p>
+        <ul class="recog">
+          <li><span class="y">2026</span><span>Co-investigator, SITEBOT, EIC Pathfinder challenge on robotic swarm construction (EUR 4 million, 2026–2030)</span></li>
+          <li><span class="y">2023</span><span>Winner, University Project category, European Cultural Centre Time Space Existence, for the Angelus Novus vault</span></li>
+          <li><span class="y">2022</span><span>Finalist, Wild Card category, The Engineer Awards 2022 (Collaboration to Innovate), for the OAK</span></li>
+          <li><span class="y">2022</span><span>Concrete Coolest Award 2021, IStructE and fibUK, for the OAK</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="wrap">
+      <h2 class="sec-head">Path</h2>
+      <ol class="path">
+        <li><div class="when">2014–2015</div><div class="where">Bollinger + Grohmann</div><div class="what">Structural engineering trainee, Frankfurt</div></li>
+        <li><div class="when">2016–2019</div><div class="where">Ecole des Ponts and ETH Zurich</div><div class="what">Joint doctoral researcher, Navier Lab and Block Research Group</div></li>
+        <li><div class="when">2019–2022</div><div class="where">University of Cambridge</div><div class="what">Postdoctoral researcher, Structures Research Group, ACORN project</div></li>
+        <li><div class="when">2022–2023</div><div class="where">Princeton University</div><div class="what">Postdoctoral researcher, Form Finding Lab</div></li>
+        <li><div class="when">2023–2025</div><div class="where">TU Delft</div><div class="what">Assistant professor, Structural Design Group</div></li>
+        <li><div class="when">Since 2025</div><div class="where">Ecole des Ponts</div><div class="what">Assistant professor, Navier Lab, and coordinator of the department</div></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="wrap">
+      <div class="split">
+        <h2>Vision</h2>
+        <p class="statement">Structures can be elegant, efficient and economical while serving social and environmental goals. This work starts from the view that topology, the way members, joints and pieces connect, plays the central role in getting there.</p>
+      </div>
+      <div class="principles">
+        <div><h3>Topology first</h3><p>Generative and rule-based methods search the connectivity of gridshells, shells, vaults and floors before their geometry is fixed, so efficiency is built in from the start.</p></div>
+        <div><h3>Circular by design</h3><p>Modular, demountable and reconfigurable systems keep material in use. Segmented concrete floors, reconfigurable ribbed floors and modular gridshells show how.</p></div>
+        <div><h3>Within reach of builders</h3><p>Open-source libraries, digital guides for masons and teaching with physical kits turn advanced topology into something designers and builders can use.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRACTICE -->
+<section class="page" data-page="practice" hidden>
+  <div class="wrap page-head">
+    <span class="eyebrow">Practice</span>
+    <h1>From the design office to built demonstrators</h1>
+    <p>Research ideas are tested in structures that get built and in software that others can use. This page gathers built projects, engineering practice, open-source tools and exchanges with industry.</p>
+  </div>
+
+  <div class="block"><div class="wrap split">
+    <h2>Built projects</h2>
+    <ol class="ledger">
+      <li><span class="yr">2025</span><div><div class="lt">Alternative Skies</div><div class="lm">Architecture Biennale, Venice, Italy. Structural engineering and pattern design of floor systems based on structural crafts. Exhibition led by Wesam Al Asali, IE University.</div></div></li>
+      <li><span class="yr">2024</span><div><div class="lt">Lazo</div><div class="lm">Structural Crafts, Segovia, Spain. Structural engineering and construction method of a timber gridshell. Physical demonstrator led by Wesam Al Asali, IE University.</div></div></li>
+      <li><span class="yr">2023</span><div><div class="lt">Angelus Novus</div><div class="lm">Venice, Italy. Pattern design and augmented construction of a masonry vault. Shown at the European Cultural Centre's Time Space Existence exhibition, where it won the University Project category.</div></div></li>
+      <li><span class="yr">2023</span><div><div class="lt">innixAR</div><div class="lm">Structural Crafts, Segovia, Spain. Conceptual design, pattern and form finding, and augmented construction of a masonry vault. Physical demonstrator of the scafFree project, led by Wesam Al Asali.</div></div></li>
+      <li><span class="yr">2022</span><div><div class="lt">The OAK</div><div class="lm">ACORN, Cambridge, UK. Conceptual design, automated fabrication and construction of a concrete shell. Large-scale demonstrator of the ACORN project. Concrete Coolest Award 2021 from IStructE and fibUK, and finalist in the Wild Card category of The Engineer Awards 2022.</div></div></li>
+      <li><span class="yr">2016</span><div><div class="lt">Beyond the Dome</div><div class="lm">Block Research Group, Venice, Italy. Pattern design for funicular form finding. Exhibited at the 2016 Venice Biennale of Architecture.</div></div></li>
+      <li><span class="yr">2015</span><div><div class="lt">G.A.U.D.I</div><div class="lm">Navier Lab, Champs-sur-Marne, France. Design and engineering of a vegetalised elastic gridshell. Feasibility study for the spin-off Urban Canopee.</div></div></li>
+    </ol>
+  </div></div>
+
+  <div class="block"><div class="wrap split">
+    <h2>Engineering practice</h2>
+    <div>
+      <p class="lm-p">Structural engineering trainee at Bollinger + Grohmann Ingenieure, Frankfurt, from August 2014 to July 2015.</p>
+      <ol class="ledger">
+        <li><span class="yr">2015</span><div><div class="lt">JMO2 European Commission</div><div class="lm">KSP Jürgen Engel Architekten, Luxembourg. Development of digital tools for design automation. Floor area 212,000 m², building cost EUR 360 million.</div></div></li>
+        <li><span class="yr">2014–2015</span><div><div class="lt">Parkapartments am Belvedere</div><div class="lm">Renzo Piano Building Workshop, Vienna, Austria. Design and engineering of towers, bridges, roofs and foundations. Floor area 60,000 m², building cost EUR 120 million.</div></div></li>
+      </ol>
+    </div>
+  </div></div>
+
+  <div class="block"><div class="wrap split">
+    <h2>Open-source software</h2>
+    <div>
+      <ol class="ledger">
+        <li><span class="yr">2022–2023</span><div><div class="lt"><a href="https://github.com/robin-oval/scaffree" target="_blank" rel="noopener">scafFree ↗</a></div><div class="lm">Lead developer. Python library for structural forms and patterns for scaffold-free construction.</div></div></li>
+        <li><span class="yr">2020</span><div><div class="lt"><a href="https://github.com/BlockResearchGroup/compas-RV2" target="_blank" rel="noopener">RhinoVAULT 2 ↗</a></div><div class="lm">Contributor. Form-finding tool for funicular geometries by the Block Research Group.</div></div></li>
+        <li><span class="yr">2019–2022</span><div><div class="lt"><a href="https://github.com/automated-construction" target="_blank" rel="noopener">ACORN framework ↗</a></div><div class="lm">Co-developer. Digital framework for automating concrete construction.</div></div></li>
+        <li><span class="yr">2016–now</span><div><div class="lt"><a href="https://github.com/BlockResearchGroup/compas_singular" target="_blank" rel="noopener">compas_singular ↗</a></div><div class="lm">Lead developer. Open-source Python library for topology finding of patterns for structural design.</div></div></li>
+        <li><span class="yr">2016–now</span><div><div class="lt"><a href="https://compas.dev/" target="_blank" rel="noopener">COMPAS ↗</a></div><div class="lm">Contributor. Open-source framework for research and collaboration in architecture, engineering, fabrication and construction.</div></div></li>
+      </ol>
+      <p class="lm-p" style="margin-top:14px">More repositories on <a href="https://github.com/robin-oval" target="_blank" rel="noopener">GitHub ↗</a>.</p>
+    </div>
+  </div></div>
+
+  <div class="block"><div class="wrap split">
+    <h2>Industry exchanges</h2>
+    <ol class="ledger">
+      <li><span class="yr">Nov 2024</span><div><div class="lt">RoboHouse</div><div class="lm">Robots in Business. Invited talk.</div></div></li>
+      <li><span class="yr">Jun 2022</span><div><div class="lt">fibUK and IStructE</div><div class="lm">What's happening? 2022. Invited talk.</div></div></li>
+      <li><span class="yr">Jun 2022</span><div><div class="lt">Chanel</div><div class="lm">Novel approaches to sustainability in the built environment. Invited talk.</div></div></li>
+      <li><span class="yr">Apr 2020</span><div><div class="lt">Bollinger + Grohmann Ingenieure</div><div class="lm">Invited talk.</div></div></li>
+    </ol>
+  </div></div>
+</section>
+
+<!-- RESEARCH -->
+<section class="page" data-page="research" hidden>
+  <div class="wrap page-head">
+    <span class="eyebrow">Research</span>
+    <h1>Six themes, one thread</h1>
+    <p>Each theme asks how the topology of a structure shapes its design, its fabrication and its reuse. Projects are listed with the year they started or were shown.</p>
+  </div>
+  <div class="wrap">
+    <div class="mosaic">
+
+      <article class="tile s7">
+        <div class="pair">
+          <figure><div class="art" data-art="a1"></div><figcaption>Singularity at a pole</figcaption></figure>
+          <figure><div class="art" data-art="a2"></div><figcaption>Two-colour quad pattern</figcaption></figure>
+        </div>
+        <div class="tile-body">
+          <span class="eyebrow">Patterns · Graphs · Singularities</span>
+          <h3>Topology finding of structural patterns</h3>
+          <p>How members and joints connect decides how a shell carries load and how it is built. Rule-based and similarity-driven methods generate quad-based and crease patterns with controlled singularities.</p>
+          <ul class="proj">
+            <li><span class="y">2016–</span><span>compas_singular, open-source library for topology finding</span></li>
+            <li><span class="y">2016</span><span>Beyond the Dome, Venice Architecture Biennale</span></li>
+            <li><span class="y">2024</span><span>Creasing the British Museum, crease patterns for shells</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="tile s5">
+        <div class="pair">
+          <figure><div class="art" data-art="b1"></div><figcaption>Hanging chain and its inverted arch</figcaption></figure>
+          <figure><div class="art" data-art="b2"></div><figcaption>Groin vault over a square plan</figcaption></figure>
+        </div>
+        <div class="tile-body">
+          <span class="eyebrow">Graphic statics · Compression · Masonry</span>
+          <h3>Funicular form finding and vaults</h3>
+          <p>Compression-only shapes are found from force patterns and then built as thin masonry. The same logic runs from the first sketch to the placement of each tile.</p>
+          <ul class="proj">
+            <li><span class="y">2020</span><span>RhinoVAULT 2, form finding of funicular geometries</span></li>
+            <li><span class="y">2023</span><span>Angelus Novus, masonry vault, Venice</span></li>
+            <li><span class="y">2023</span><span>innixAR, masonry vault, Segovia</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="tile s5">
+        <div class="pair">
+          <figure><div class="art" data-art="c1"></div><figcaption>Tile courses built from the springers</figcaption></figure>
+          <figure><div class="art" data-art="c2"></div><figcaption>Earth dome printed in layers</figcaption></figure>
+        </div>
+        <div class="tile-body">
+          <span class="eyebrow">Craft · Robotics · Earth</span>
+          <h3>Structural crafts and falsework-minimal building</h3>
+          <p>Digital guides and robots help builders place tiles and deposit earth with little or no temporary support. Craft skill and computation meet on site.</p>
+          <ul class="proj">
+            <li><span class="y">2022–23</span><span>scafFree, open-source library for scaffold-free construction</span></li>
+            <li><span class="y">2025</span><span>Alternative Skies, floor systems from structural crafts, Venice</span></li>
+            <li><span class="y">2018–23</span><span>Supportless 3D printing of earth vaults, doctoral supervision</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="tile s7">
+        <div class="pair">
+          <figure><div class="art" data-art="d1"></div><figcaption>Strands wound between end plates</figcaption></figure>
+          <figure><div class="art" data-art="d2"></div><figcaption>Segmented shallow vault with tie</figcaption></figure>
+        </div>
+        <div class="tile-body">
+          <span class="eyebrow">Robotics · Concrete · Load paths</span>
+          <h3>Automated concrete construction</h3>
+          <p>Robotic filament winding and spraying produce reinforcement and thin ribbed shells shaped by the load path, aimed at low-carbon building floors.</p>
+          <ul class="proj">
+            <li><span class="y">2019–22</span><span>ACORN, digital framework for automating concrete construction</span></li>
+            <li><span class="y">2022</span><span>The OAK, concrete shell demonstrator, Cambridge</span></li>
+            <li><span class="y">2025</span><span>Segmented concrete shell floor, prototype and physical test</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="tile s7">
+        <div class="pair">
+          <figure><div class="art" data-art="e1"></div><figcaption>Identical modules, rearranged</figcaption></figure>
+          <figure><div class="art" data-art="e2"></div><figcaption>Fan module with ribs and nodes</figcaption></figure>
+        </div>
+        <div class="tile-body">
+          <span class="eyebrow">Modularity · Reuse · Reconfiguration</span>
+          <h3>Reconfigurable and circular structures</h3>
+          <p>When the topology of a modular system can change, a structure can be taken apart, rearranged and reused instead of demolished. Floors and space frames are the main test cases.</p>
+          <ul class="proj">
+            <li><span class="y">2024</span><span>Nervi Puzzle, topologically reconfigurable ribbed floor</span></li>
+            <li><span class="y">2025</span><span>Reconfigurable segmented fan shell as a flooring system</span></li>
+            <li><span class="y">2026–30</span><span>SITEBOT, swarm robotics for timber building, EIC Pathfinder</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="tile s5">
+        <div class="pair">
+          <figure><div class="art" data-art="f1"></div><figcaption>Lattice over a hemisphere</figcaption></figure>
+          <figure><div class="art" data-art="f2"></div><figcaption>Three-strut tensegrity prism</figcaption></figure>
+        </div>
+        <div class="tile-body">
+          <span class="eyebrow">Gridshells · Tensegrity · Timber</span>
+          <h3>Gridshells and lightweight structures</h3>
+          <p>Slender lattices and tension-compression systems span large areas with little material. Projects range from elastic and timber gridshells to membrane tensegrity.</p>
+          <ul class="proj">
+            <li><span class="y">2015</span><span>G.A.U.D.I, vegetalised elastic gridshell</span></li>
+            <li><span class="y">2024</span><span>Lazo, timber gridshell, Segovia</span></li>
+            <li><span class="y">2025</span><span>Parametric study of membrane tensegrity</span></li>
+          </ul>
+        </div>
+      </article>
+
+    </div>
+    <div class="code-strip">
+      <span class="eyebrow">Built work and software</span>
+      <a href="#practice">See Practice →</a>
+      <a href="#publications">Jump to Publications ↓</a>
+    </div>
+    <p class="note">Drawings are schematic illustrations made for this site. They are not project photographs.</p>
+  </div>
+  <div class="wrap pubhead" id="publications">
+    <span class="eyebrow">Publications</span>
+    <h2>Papers, chapters and theses</h2>
+    <p id="pubSummary">Journal articles, book chapters, conference papers and theses.</p>
+  </div>
+  <div class="wrap">
+    <div class="controls">
+      <div class="seg" id="pubFilters" role="group" aria-label="Filter by type"></div>
+      <label class="sr" for="pubSearch" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Search publications</label>
+      <input id="pubSearch" class="search" type="search" placeholder="Search title, author or venue" autocomplete="off">
+    </div>
+    <div class="count" id="pubCount" aria-live="polite"></div>
+    <div id="pubList"></div>
+    <p class="note pub-end">Citation counts and DOIs are on <a href="https://scholar.google.com/citations?user=a37OUJoAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>. Each entry links to a Scholar search for its title.</p>
+  </div>
+</section>
+
+<!-- TEACHING -->
+<section class="page" data-page="teaching" hidden>
+  <div class="wrap page-head">
+    <span class="eyebrow">Teaching</span>
+    <h1>Learning structural design by making</h1>
+    <p>Courses, workshops and supervision for engineers and architects at Ecole des Ponts, TU Delft, the University of Cambridge and ETH Zurich. Teaching centres on funicular form finding, structural topology, parametric analysis and physical prototyping.</p>
+  </div>
+
+  <div class="block"><div class="wrap split">
+    <h2>Courses</h2>
+    <ol class="ledger">
+      <li><span class="yr">Since 2016</span><div><div class="lt">COAST Advanced Structural Design <span class="lv">M.Eng</span></div><div class="lm">Ecole des Ponts ParisTech. Lecturer in funicular form finding.</div></div></li>
+      <li><span class="yr">2024–2025</span><div><div class="lt">Structural Design II <span class="lv">B.Eng</span></div><div class="lm">TU Delft. Course coordinator.</div></div></li>
+      <li><span class="yr">2024</span><div><div class="lt">Building Engineering <span class="lv">M.Eng</span></div><div class="lm">TU Delft. Lecturer in structural stability and discrete structural geometry.</div></div></li>
+      <li><span class="yr">2023–2024</span><div><div class="lt">Parametric Engineering and Digital Fabrication <span class="lv">M.Eng</span></div><div class="lm">TU Delft. Lecturer in structural topology, architectural geometry and parametric structural analysis.</div></div></li>
+      <li><span class="yr">2016–2023</span><div><div class="lt">Computational Structural Design <span class="lv">MAS Design by Data</span></div><div class="lm">Ecole des Ponts ParisTech. Lecturer in pattern topological design, funicular form finding and parametric structural analysis.</div></div></li>
+      <li><span class="yr">2020–2022</span><div><div class="lt">3D4 Structural Analysis and Stability <span class="lv">B.Eng</span></div><div class="lm">University of Cambridge. Teaching assistant.</div></div></li>
+      <li><span class="yr">2021–2022</span><div><div class="lt">2P2 Structures II <span class="lv">B.Eng</span></div><div class="lm">University of Cambridge. Teaching assistant.</div></div></li>
+      <li><span class="yr">2021</span><div><div class="lt">GD2 Structural Modelling <span class="lv">B.Eng</span></div><div class="lm">University of Cambridge. Teaching assistant.</div></div></li>
+      <li><span class="yr">2020</span><div><div class="lt">3D3 Structural Materials and Design <span class="lv">B.Eng</span></div><div class="lm">University of Cambridge. Teaching assistant.</div></div></li>
+      <li><span class="yr">2018–2019</span><div><div class="lt">Structural Design VI <span class="lv">M.Arch</span></div><div class="lm">ETH Zurich. Teaching assistant.</div></div></li>
+      <li><span class="yr">2017–2018</span><div><div class="lt">EXPST Structural Design Studio <span class="lv">M.Eng</span></div><div class="lm">Ecole des Ponts ParisTech. Teaching assistant.</div></div></li>
+      <li><span class="yr">2017</span><div><div class="lt">Design Studio <span class="lv">M.Arch</span></div><div class="lm">École d'Architecture de Paris-Malaquais. Teaching assistant.</div></div></li>
+    </ol>
+  </div></div>
+
+  <div class="block"><div class="wrap split">
+    <h2>Workshops</h2>
+    <ol class="ledger">
+      <li><span class="yr">Nov 2025</span><div><div class="lt">Building in 2050 <span class="lv">B.Arch</span></div><div class="lm">Ecole des Ponts et Chaussées. Co-tutor of prospective workshops on the future of civil engineering.</div></div></li>
+      <li><span class="yr">Sep 2025</span><div><div class="lt">Funicularity Workshop <span class="lv">M.Eng and M.Arch</span></div><div class="lm">Ecole des Ponts ParisTech and École d'Architecture de Paris-Est. Co-tutor on masonry arches and vaults.</div></div></li>
+      <li><span class="yr">Mar 2022</span><div><div class="lt">Mixed Worlds <span class="lv">B.Arch</span></div><div class="lm">IE University, Segovia, Spain. Co-tutor on design and construction of vaulted structures.</div></div></li>
+      <li><span class="yr">Sep 2021</span><div><div class="lt">ACADIA 2021</div><div class="lm">Online. Co-tutor on computational design of patterns for knitted formworks.</div></div></li>
+      <li><span class="yr">Mar 2021</span><div><div class="lt">Advances in Architectural Geometry 2021</div><div class="lm">Online. Lead tutor on structural geometry and topology with COMPAS and compas_singular.</div></div></li>
+      <li><span class="yr">Apr 2019</span><div><div class="lt">The Architecture of Weaving <span class="lv">B.Arch and B.Eng</span></div><div class="lm">Chalmers University of Technology, Gothenburg, Sweden. Co-tutor on design and fabrication of woven structures.</div></div></li>
+      <li><span class="yr">Mar 2018</span><div><div class="lt">Design Week <span class="lv">B.Eng and B.Arch</span></div><div class="lm">Ecole des Ponts ParisTech and École d'Architecture de Paris-Est. Co-tutor on building high with foam.</div></div></li>
+      <li><span class="yr">Sep 2017</span><div><div class="lt">Funicularity Workshop <span class="lv">M.Eng and M.Arch</span></div><div class="lm">Ecole des Ponts ParisTech and École d'Architecture de Paris-Est. Co-tutor on masonry arches and vaults.</div></div></li>
+      <li><span class="yr">Jul 2017</span><div><div class="lt">Unidentified Funicular Object</div><div class="lm">Domaine de Boisbuchet. Co-tutor on large-scale physical form finding.</div></div></li>
+    </ol>
+  </div></div>
+
+  <div class="block"><div class="wrap split">
+    <h2>Doctoral advising</h2>
+    <div>
+    <ol class="ledger">
+      <li><span class="yr">Since 2024</span><div><div class="lt">Saba Salehi Sheijani</div><div class="lm">TU Delft. Design and construction of topologically reconfigurable modular structures.</div></div></li>
+      <li><span class="yr">2022–2023</span><div><div class="lt">Edvard Bruun</div><div class="lm">Princeton University. Robotic assembly and disassembly of shell and spatial structures.</div></div></li>
+      <li><span class="yr">2020–2023</span><div><div class="lt">Mishael Nuh</div><div class="lm">University of Cambridge. Design and fabrication for reconfigurability of concrete shells as building slabs.</div></div></li>
+      <li><span class="yr">2020–2023</span><div><div class="lt">Rafael Pastrana</div><div class="lm">Princeton University. Automatic differentiation applied to structural design and optimisation.</div></div></li>
+      <li><span class="yr">2018–2023</span><div><div class="lt">Mahan Motamedi</div><div class="lm">Ecole des Ponts ParisTech and École d'Architecture de Paris-Malaquais. Design and construction of earth vaults with supportless 3D printing.</div></div></li>
+      <li><span class="yr">2018–2019</span><div><div class="lt">Ricardo Avelino</div><div class="lm">ETH Zurich. Analysis and optimisation of force patterns in masonry vaults.</div></div></li>
+    </ol>
+    <p class="sub">Master's and bachelor's projects</p>
+    <p class="lm-p">24 projects supervised since 2018 at Ecole des Ponts, TU Delft, Princeton, Cambridge and ETH Zurich. Many were set with partner firms such as Terrell, Elioth and Assemblage Ingénierie.</p>
+    <details class="more"><summary>Show all 24 projects</summary><ol class="ledger" id="msc"></ol></details>
+    </div>
+  </div></div>
+
+  <div class="block"><div class="wrap split">
+    <h2>Learning by making</h2>
+    <div>
+      <p class="lead">At TU Delft, Robin led an education project that brings physical prototyping into structural design courses, using Mola Structural Kits. It was funded by the Faculty of Civil Engineering and Geosciences Education Innovation Grant (EUR 20,000, 2024).</p>
+      <p class="sub">Jury, critique and admissions</p>
+      <p class="lm-p">Thesis juries at Ecole des Ponts et Chaussées since 2025. Invited critic at the University of Cambridge, Princeton University, UPC BarcelonaTech, École d'Architecture de Paris-Est, École d'Architecture de Paris-Malaquais and ETH Zurich. Admissions interviews for the Ponts civil engineering master since 2025, and for the Engineering Tripos at King's College, Cambridge, from 2020 to 2022.</p>
+      <p class="sub">Outreach</p>
+      <ol class="ledger">
+        <li><span class="yr">Nov 2024</span><div><div class="lt">TU Delft Open Science Days</div><div class="lm">Educational material on the mechanics of structures.</div></div></li>
+        <li><span class="yr">Jul 2022</span><div><div class="lt">Princeton University Materials Academy</div><div class="lm">Guest presentation on the challenges of sustainability in construction, for high-school students.</div></div></li>
+        <li><span class="yr">Jul 2013</span><div><div class="lt">Mission des Jeunes, Develop'Ponts</div><div class="lm">Social entrepreneurship and development project in Wudzralé, Togo.</div></div></li>
+        <li><span class="yr">Fall 2012</span><div><div class="lt">Les Cordées de la Réussite</div><div class="lm">Tutor in a science outreach programme for local high-school students.</div></div></li>
+      </ol>
+    </div>
+  </div></div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Robin Oval · Laboratoire Navier, École Nationale des Ponts et Chaussées</span>
+    <span>robin.oval@enpc.fr · Updated November 2026</span>
+  </div>
+</footer>
+
+<script>
+/* ---------- routing ---------- */
+var PAGES=['about','practice','research','teaching','publications'];
+function route(first){
+  var h=(location.hash||'').slice(1),target;
+  if(PAGES.indexOf(h)<0)h='about';
+  target=h;
+  if(h==='publications')h='research';
+  document.querySelectorAll('.page').forEach(function(p){p.hidden=p.dataset.page!==h;});
+  document.querySelectorAll('nav a').forEach(function(a){
+    if(a.dataset.page===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+  });
+  if(target==='publications'){var pe=document.getElementById('publications');if(pe)pe.scrollIntoView();}
+  else if(!first)window.scrollTo(0,0);
+}
+addEventListener('hashchange',function(){route(false);});
+route(true);
+
+/* ---------- supervised projects (teaching) ---------- */
+var MSC=[
+[2026,"M.Eng","Ecole des Ponts","Stock-driven timber structural design, with Terrell"],
+[2026,"M.Eng","Ecole des Ponts","Graph neural networks for structural design, with Princeton University"],
+[2026,"M.Eng","Ecole des Ponts","Design for deconstruction of gridshells"],
+[2026,"M.Eng","Ecole des Ponts","Timber circular engineering, with Assemblage Ingénierie"],
+[2026,"M.Eng","Ecole des Ponts","Membrane tensegrity engineering, with Elioth"],
+[2025,"M.Eng","TU Delft","Continuous robotic filament winding for tensile applications: reducing material usage by creating an interaction based connection"],
+[2025,"M.Eng","TU Delft","The optimization workflow for the configuration of a modular ribbed floor system"],
+[2024,"M.Eng","TU Delft","Automated reclaimed steel integration: a machine learning application within the structural design process of data centres"],
+[2024,"M.Eng","TU Delft","Modularity of gridshells: an application to the modular segmentation of timber geodesic gridshell domes"],
+[2024,"M.Eng","TU Delft","Reconfigurable modularity for shell structures"],
+[2024,"M.Eng","TU Delft","Shape-adaptive reuse of knitted textile formwork: exploring geometries, design parameters, and combined structures"],
+[2024,"M.Arch","TU Delft","Generative design for Catalan vaults for multi-storey seismic construction"],
+[2024,"M.Eng","TU Delft","Design and optimization of hyperboloid lattice structures for timber towers: a study on stiffness and material efficiency"],
+[2024,"M.Eng","TU Delft","Investigation of a string-based topology finding framework for structured surface patterns using computer algorithms"],
+[2024,"M.Eng","TU Delft","Building for the future: development of the A-BCI, a tool that integrates adaptability within the existing BCI framework"],
+[2024,"M.Eng","TU Delft","Structural design and optimisation of a topologically reconfigurable modular steel space frame system"],
+[2024,"M.Eng","TU Delft","Parametric design of grid shell structures: a design method considering semi-rigid joints and stiffness based connection design"],
+[2024,"M.Eng","TU Delft","Improving steel-CLT composite floor system: achieving circularity, optimizing CLT design, and assessing environmental impact"],
+[2023,"M.Eng","Princeton","Sustainability-driven structural optimisation of vault construction"],
+[2022,"B.Eng","Princeton","Parametric design of timber lamella structures"],
+[2021,"B.Eng","Cambridge","Construction-aware topology optimisation of concrete shells"],
+[2020,"MAS","Ecole des Ponts","Concrete shell building using fabric membranes and telescopic arches as formwork"],
+[2018,"MAS","Ecole des Ponts","Supportless 3D printing of shells: adaptation of ancient vaulting techniques to digital fabrication"],
+[2018,"M.Eng","Ecole des Ponts, ETH Zurich","Load path optimisation for compression-only form finding"]
+];
+(function(){
+  var ol=document.getElementById("msc");
+  if(!ol)return;
+  MSC.forEach(function(r){
+    var li=document.createElement("li"),yr=document.createElement("span"),d=document.createElement("div"),t=document.createElement("div"),lv=document.createElement("span"),m=document.createElement("div");
+    yr.className="yr";yr.textContent=String(r[0]);
+    t.className="lt";t.style.fontSize="16.5px";t.textContent=r[3];
+    m.className="lm";m.textContent=r[2];
+    lv.className="lv";lv.textContent=r[1];
+    t.appendChild(lv);d.appendChild(t);d.appendChild(m);li.appendChild(yr);li.appendChild(d);ol.appendChild(li);
+  });
+})();
+
+/* ---------- drawings ---------- */
+var f=function(n){return (Math.round(n*10)/10).toString();};
+var pts=function(a){return a.map(function(p){return f(p[0])+','+f(p[1]);}).join(' ');};
+var line=function(a,c,w,extra){return '<polyline class="'+c+'" stroke-width="'+w+'" points="'+pts(a)+'" '+(extra||'')+'/>';};
+var wrapSvg=function(s){return '<svg viewBox="0 0 400 300" aria-hidden="true" focusable="false">'+s+'</svg>';};
+var lin=function(a,b,n){var r=[];for(var i=0;i<=n;i++)r.push(a+(b-a)*i/n);return r;};
+var PI=Math.PI;
+
+var ART={
+hero:function(){
+  var n=11,sp=28,ox=60,oy=10,s='';
+  var U=function(i){return (i/(n-1))*2-1;};
+  var wgt=function(u,v){return (0.6+3.8*Math.exp(-Math.pow((Math.abs(u)-Math.abs(v))/0.22,2))).toFixed(2);};
+  for(var i=0;i<n;i++)for(var j=0;j<n;j++){
+    if(i<n-1){s+='<line class="c" stroke-width="'+wgt((U(i)+U(i+1))/2,U(j))+'" x1="'+(ox+i*sp)+'" y1="'+(oy+j*sp)+'" x2="'+(ox+(i+1)*sp)+'" y2="'+(oy+j*sp)+'"/>';}
+    if(j<n-1){s+='<line class="c" stroke-width="'+wgt(U(i),(U(j)+U(j+1))/2)+'" x1="'+(ox+i*sp)+'" y1="'+(oy+j*sp)+'" x2="'+(ox+i*sp)+'" y2="'+(oy+(j+1)*sp)+'"/>';}
+  }
+  s+=line([[ox,oy],[ox+10*sp,oy+10*sp]],'c',4.4)+line([[ox+10*sp,oy],[ox,oy+10*sp]],'c',4.4);
+  s+='<rect class="t" x="'+ox+'" y="'+oy+'" width="'+(10*sp)+'" height="'+(10*sp)+'" stroke-width="1.2"/>';
+  return wrapSvg(s);
+},
+a1:function(){
+  var cx=200,cy=150,R=165,sy=0.62,tw=0.55,s='';
+  var P=function(r,t){var th=t+tw*r/R;return [cx+r*Math.cos(th),cy+r*sy*Math.sin(th)];};
+  for(var k=1;k<=6;k++){var r=R*k/6;s+=line(lin(0,2*PI,72).map(function(t){return P(r,t);}),'t',k===6?1.6:1);}
+  for(var i=0;i<12;i++){var t=i*PI/6;s+=line(lin(0,R,28).map(function(r){return P(r,t);}),'k',0.8);}
+  s+='<circle class="c" cx="'+cx+'" cy="'+cy+'" r="9" stroke-width="1.2"/><circle class="dc" cx="'+cx+'" cy="'+cy+'" r="3.5"/>';
+  return wrapSvg(s);
+},
+a2:function(){
+  var n=8,m=6,s='';
+  var M=function(u,v){var x=u+0.07*Math.sin(2.6*v+0.5)+0.05*Math.sin(5*u*v);var y=v+0.09*Math.sin(2.2*u+1)*(1-0.3*v);return [45+x*290,40+y*200];};
+  for(var i=0;i<n;i++)for(var j=0;j<m;j++){
+    if((i+j)%2)continue;
+    var u0=i/n,u1=(i+1)/n,v0=j/m,v1=(j+1)/m,p=[],k;
+    for(k=0;k<=6;k++)p.push(M(u0+(u1-u0)*k/6,v0));
+    for(k=1;k<=6;k++)p.push(M(u1,v0+(v1-v0)*k/6));
+    for(k=1;k<=6;k++)p.push(M(u1-(u1-u0)*k/6,v1));
+    for(k=1;k<6;k++)p.push(M(u0,v1-(v1-v0)*k/6));
+    s+='<polygon class="fc" stroke="none" points="'+pts(p)+'"/>';
+  }
+  for(var a=0;a<=n;a++)s+=line(lin(0,1,40).map(function(v){return M(a/n,v);}),'t',1);
+  for(var b=0;b<=m;b++)s+=line(lin(0,1,40).map(function(u){return M(u,b/m);}),'t',1);
+  return wrapSvg(s);
+},
+b1:function(){
+  var a=140,half=150,cx=200,ys=150,th=14,X=lin(-half,half,60);
+  var sag=function(x){return a*(Math.cosh(half/a)-Math.cosh(x/a));};
+  var chain=X.map(function(x){return [cx+x,ys+sag(x)];});
+  var arch=X.map(function(x){return [cx+x,ys-sag(x)];});
+  var outer=arch.map(function(p){return [p[0],p[1]-th];});
+  var s='<line class="k" x1="30" x2="370" y1="'+ys+'" y2="'+ys+'" stroke-width=".8" stroke-dasharray="4 4"/>';
+  s+='<polygon class="fc" stroke="none" points="'+pts(outer.concat(arch.slice().reverse()))+'"/>';
+  s+=line(arch,'c',1.6)+line(outer,'c',1.6);
+  for(var i=0;i<=60;i+=4)s+='<line class="c" stroke-width=".8" x1="'+f(arch[i][0])+'" y1="'+f(arch[i][1])+'" x2="'+f(outer[i][0])+'" y2="'+f(outer[i][1])+'"/>';
+  s+=line(chain,'t',1.6);
+  for(var j=6;j<=54;j+=6){
+    s+='<line class="t" stroke-width=".8" x1="'+f(chain[j][0])+'" y1="'+f(chain[j][1])+'" x2="'+f(chain[j][0])+'" y2="'+f(chain[j][1]+22)+'"/>';
+    s+='<circle class="k fs" cx="'+f(chain[j][0])+'" cy="'+f(chain[j][1])+'" r="3" stroke-width="1"/>';
+  }
+  s+='<rect class="k fk" x="'+(cx-half-12)+'" y="'+(ys-4)+'" width="12" height="18" stroke-width="1"/><rect class="k fk" x="'+(cx+half)+'" y="'+(ys-4)+'" width="12" height="18" stroke-width="1"/>';
+  return wrapSvg(s);
+},
+b2:function(){
+  var s0=95,cx=200,cy=172,s='';
+  var Pj=function(x,y){var z=Math.sqrt(Math.max(0,1-Math.max(x*x,y*y)));return [cx+(x-y)*0.866*s0,cy+(x+y)*0.5*s0*0.85-z*s0*0.9];};
+  var L=lin(-1,1,12),S=lin(-1,1,48);
+  L.forEach(function(c){
+    s+=line(S.map(function(t){return Pj(c,t);}),'c',0.8,'opacity=".7"');
+    s+=line(S.map(function(t){return Pj(t,c);}),'c',0.8,'opacity=".7"');
+  });
+  s+=line(S.map(function(t){return Pj(t,t);}),'c',2.2)+line(S.map(function(t){return Pj(t,-t);}),'c',2.2);
+  return wrapSvg(s);
+},
+c1:function(){
+  var cx=200,cy=252,rx=150,ry=170,t=24,N=21;
+  var O=function(a){return [cx+rx*Math.cos(a),cy-ry*Math.sin(a)];};
+  var I=function(a){return [cx+(rx-t)*Math.cos(a),cy-(ry-t)*Math.sin(a)];};
+  var s='<line class="k" x1="30" x2="370" y1="'+cy+'" y2="'+cy+'" stroke-width="1"/>';
+  for(var k=0;k<N;k++){
+    var a0=PI*k/N,a1=PI*(k+1)/N,built=(k<8||k>=N-8);
+    s+='<polygon class="'+(built?'c fc':'k')+'" stroke-width="1" '+(built?'':'stroke-dasharray="3 3"')+' points="'+pts([O(a0),O(a1),I(a1),I(a0)])+'"/>';
+  }
+  var ga=PI*8/N,gb=PI*(N-8)/N;
+  var G=function(a){return [cx+(rx-t/2)*Math.cos(a),cy-(ry-t/2)*Math.sin(a)];};
+  s+=line(lin(ga,gb,40).map(G),'t',2.4,'stroke-dasharray="0.1 6"');
+  [ga,gb].forEach(function(a){var p=G(a);s+='<circle class="dt" cx="'+f(p[0])+'" cy="'+f(p[1])+'" r="3.4"/>';});
+  return wrapSvg(s);
+},
+c2:function(){
+  var cx=200,cy=238,R=140,sy=0.34,L=18,s='';
+  for(var i=0;i<L;i++){
+    var z=i/L*0.97,r=R*Math.sqrt(1-z*z),y=cy-z*R*0.95;
+    var front=lin(0,PI,36).map(function(t){return [cx+r*Math.cos(t),y+r*sy*Math.sin(t)];});
+    var back=lin(PI,2*PI,36).map(function(t){return [cx+r*Math.cos(t),y+r*sy*Math.sin(t)];});
+    s+=line(back,'k',0.7,'opacity=".35"')+line(front,'c',1.3);
+  }
+  var zt=(L-1)/L*0.97,rt=R*Math.sqrt(1-zt*zt),yt=cy-zt*R*0.95;
+  var nx=cx+rt*Math.cos(PI*0.35),ny=yt+rt*sy*Math.sin(PI*0.35);
+  s+='<line class="t" stroke-width="2.4" x1="'+f(nx)+'" y1="'+f(ny-48)+'" x2="'+f(nx)+'" y2="'+f(ny-6)+'"/><circle class="dt" cx="'+f(nx)+'" cy="'+f(ny)+'" r="3.2"/>';
+  return wrapSvg(s);
+},
+d1:function(){
+  var cy=150,R=72,x1=70,x2=330,n=40,tw=0.9,s='';
+  for(var i=0;i<n;i++){
+    var t=i*2*PI/n;
+    s+='<line class="t" stroke-width=".9" opacity=".85" x1="'+f(x1+14*Math.cos(t))+'" y1="'+f(cy+R*Math.sin(t))+'" x2="'+f(x2+14*Math.cos(t+tw))+'" y2="'+f(cy+R*Math.sin(t+tw))+'"/>';
+  }
+  [x1,x2].forEach(function(x){s+='<ellipse class="c" cx="'+x+'" cy="'+cy+'" rx="14" ry="'+R+'" stroke-width="1.8"/>';});
+  return wrapSvg(s);
+},
+d2:function(){
+  var x0=45,x1=355,ys=214,rise=78,t=16,N=11,s='';
+  var e=function(x){return ys-rise*(1-Math.pow((x-200)/155,2));};
+  for(var k=0;k<N;k++){
+    var a=x0+(x1-x0)*k/N+1,b=x0+(x1-x0)*(k+1)/N-1,X=lin(a,b,6);
+    var up=X.map(function(x){return [x,e(x)];}),dn=X.map(function(x){return [x,e(x)+t];}).reverse();
+    s+='<polygon class="c fc" stroke-width="1.1" points="'+pts(up.concat(dn))+'"/>';
+  }
+  var fy=ys-rise-16;
+  s+='<line class="k" x1="'+(x0-15)+'" x2="'+(x1+15)+'" y1="'+fy+'" y2="'+fy+'" stroke-width="1.6"/>';
+  for(var x=x0+30;x<x1;x+=40)s+='<line class="k" stroke-width=".7" stroke-dasharray="2 3" x1="'+x+'" x2="'+x+'" y1="'+fy+'" y2="'+f(e(x))+'"/>';
+  s+='<rect class="k fk" x="'+(x0-18)+'" y="'+(ys-4)+'" width="18" height="'+(t+44)+'" stroke-width="1"/><rect class="k fk" x="'+x1+'" y="'+(ys-4)+'" width="18" height="'+(t+44)+'" stroke-width="1"/>';
+  s+='<line class="t" stroke-width="2.2" x1="'+x0+'" x2="'+x1+'" y1="'+(ys+t+8)+'" y2="'+(ys+t+8)+'"/>';
+  s+='<circle class="dt" cx="'+x0+'" cy="'+(ys+t+8)+'" r="3.4"/><circle class="dt" cx="'+x1+'" cy="'+(ys+t+8)+'" r="3.4"/>';
+  return wrapSvg(s);
+},
+e1:function(){
+  var sz=27,w=Math.sqrt(3)*sz,s='';
+  for(var r=-3;r<=3;r++)for(var c=-6;c<=6;c++){
+    var x=200+c*w+((r&1)?w/2:0),y=150+r*1.5*sz;
+    if(Math.pow((x-200)/178,2)+Math.pow((y-150)/122,2)>1)continue;
+    var p=lin(0,5,5).map(function(i){var a=PI/6+i*PI/3;return [x+sz*Math.cos(a),y+sz*Math.sin(a)];});
+    var A=Math.hypot(x-150,y-130)<80,B=Math.hypot(x-285,y-185)<46;
+    s+='<polygon class="'+(A?'c fc':B?'t ft':'k')+'" stroke-width="'+((A||B)?1.3:0.8)+'" '+(B?'stroke-dasharray="3 3"':'')+' points="'+pts(p)+'"/>';
+  }
+  return wrapSvg(s);
+},
+e2:function(){
+  var ox=200,oy=268,R=172,a0=PI*0.14,a1=PI*0.86,N=9,rs=[62,117,172],s='';
+  var P=function(r,a){return [ox+r*Math.cos(a),oy-r*Math.sin(a)];};
+  rs.forEach(function(r){s+=line(lin(a0,a1,40).map(function(a){return P(r,a);}),'t',r===R?1.8:1.2);});
+  var i;
+  for(i=0;i<N;i++){var a=a0+(a1-a0)*i/(N-1);s+=line([P(0,a),P(R,a)],'c',1.4);}
+  for(i=0;i<N;i++){var b=a0+(a1-a0)*i/(N-1);rs.forEach(function(r){var p=P(r,b);s+='<rect class="k fs" x="'+f(p[0]-3)+'" y="'+f(p[1]-3)+'" width="6" height="6" stroke-width="1"/>';});}
+  return wrapSvg(s);
+},
+f1:function(){
+  var R=135,cx=200,cy=205,t=0.42,ct=Math.cos(t),st=Math.sin(t),lt=1.42,front='',back='';
+  var pr=function(lat,lon){var X=Math.cos(lat)*Math.cos(lon),Y=Math.cos(lat)*Math.sin(lon),Z=Math.sin(lat);return {x:cx+R*X,y:cy-R*(Z*ct+Y*st),v:-Y*ct+Z*st};};
+  var add=function(arr){for(var i=0;i<arr.length-1;i++){var a=arr[i],b=arr[i+1],seg='M'+f(a.x)+' '+f(a.y)+'L'+f(b.x)+' '+f(b.y);if((a.v+b.v)/2>0)front+=seg;else back+=seg;}};
+  for(var j=0;j<14;j++){var o=j*2*PI/14;[1,-1].forEach(function(sg){add(lin(0,lt,40).map(function(l){return pr(l,o+sg*2.1*l);}));});}
+  add(lin(0,2*PI,60).map(function(lo){return pr(lt,lo);}));
+  var base=lin(0,2*PI,120).map(function(lo){var p=pr(0,lo);return [p.x,p.y];});
+  return wrapSvg('<path class="k" stroke-width=".7" opacity=".3" d="'+back+'"/><path class="k" stroke-width="1.15" d="'+front+'"/>'+line(base,'c',1.8));
+},
+f2:function(){
+  var s0=112,a=0.5,t=0.34,h=1.5,cx=200,cy=222,s='';
+  var P=function(X,Y,Z){var xr=X*Math.cos(a)-Y*Math.sin(a),d=X*Math.sin(a)+Y*Math.cos(a);return [cx+s0*xr,cy-s0*(Z*Math.cos(t)+d*Math.sin(t))];};
+  var B=[0,1,2].map(function(i){var p=i*2*PI/3;return P(Math.cos(p),Math.sin(p),0);});
+  var T=[0,1,2].map(function(i){var p=i*2*PI/3+5*PI/6;return P(Math.cos(p),Math.sin(p),h);});
+  for(var i=0;i<3;i++){
+    s+=line([B[i],B[(i+1)%3]],'t',1.4)+line([T[i],T[(i+1)%3]],'t',1.4)+line([B[i],T[(i+2)%3]],'t',1.4);
+  }
+  for(var j=0;j<3;j++)s+=line([B[j],T[j]],'c',3.2);
+  B.concat(T).forEach(function(p){s+='<circle class="k fs" cx="'+f(p[0])+'" cy="'+f(p[1])+'" r="4" stroke-width="1.2"/>';});
+  return wrapSvg(s);
+}
+};
+document.querySelectorAll('[data-art]').forEach(function(el){var g=ART[el.dataset.art];if(g)el.innerHTML=g();});
+
+/* ---------- publications ---------- */
+/* type: j journal, b book chapter, c conference, t thesis */
+var PUBS=[
+["j",2025,"Al Asali W., Lopez Martin A.M., Oval R., Gaspar O., Lara Bocanegra A.J., Majano Majano M.A. and Adriaenssens S.","Revisiting Structural Lazo Carpentry: Geometry, mechanics, and construction","Architecture, Structures and Construction"],
+["j",2025,"Oval R., Paris V., Pastrana R., Bruun E.P.G., Gomis Aviño S., Adriaenssens S. and Al Asali W.","Digital guidework for augmented thin-tile vaulting construction","Developments in the Built Environment"],
+["j",2025,"Oval R., Orr J. and Shepherd P.","Structural design and fabrication of concrete reinforcement with layout optimisation and robotic filament winding","Automation in Construction"],
+["j",2025,"Oval R., Nuh M., Costa E., Orr J. and Shepherd P.","Physical structural assessment of a segmented concrete shell building floor prototype","Structural Concrete"],
+["j",2025,"Costa E., Oval R., Orr J. and Shepherd P.","SQUIRREL: balancing design automation and user interaction in a computational tool for designing segmented concrete shells","International Journal of Architectural Computing"],
+["j",2025,"Nuh M., Oval R. and Orr J.","Designing and prototyping of a reconfigurable segmented fan concrete shell as a flooring system","Architecture, Structures and Construction"],
+["j",2024,"Bruun E.P.G., Oval R., Al Asali W., Gáspár O. and Adriaenssens S.","Automating historical centering-minimizing masonry vaulting strategies: Applications to cooperative robotic construction","Developments in the Built Environment"],
+["j",2024,"Oval R., Mesnil R., Van Mele T., Baverel O. and Block P.","Similarity-driven topology finding of surface patterns for structural design","Computer-Aided Design"],
+["j",2024,"Oval R., Pastrana R., Bruun E.P.G., Paris V., Gomis Aviño S., Adriaenssens S. and Al Asali W.","An integrated digital design and construction approach for falsework-minimal masonry vaults","Structures"],
+["j",2024,"Oval R., Mesnil R., Van Mele T., Baverel O. and Block P.","Creasing the British Museum: Topology finding of crease patterns for shell structures","Journal of the International Association for Shell and Spatial Structures"],
+["j",2023,"Oval R., Mesnil R., Van Mele T., Block P. and Baverel O.","A vector encoding for topology finding of quad-based structured patterns","International Journal of Space Structures"],
+["j",2023,"Nuh M., Oval R. and Orr J.","Practical finite element modelling of segmented vaulted structures with assessment of imperfect dry-joints","Thin-Walled Structures"],
+["j",2023,"Costa E., Oval R., Shepherd P. and Orr J.","Computational design exploration of a segmented concrete shell building floor system","Structures and Buildings"],
+["j",2023,"Oval R., Nuh M., Costa E., Madyan O.A., Orr J. and Shepherd P.","A prototype low-carbon segmented concrete shell building floor system","Structures"],
+["j",2022,"Nuh M., Oval R., Orr J. and Shepherd P.","Digital fabrication of ribbed concrete shells using automated robotic concrete spraying","Additive Manufacturing"],
+["j",2022,"Motamedi M., Mesnil R., Oval R. and Baverel O.","Scaffold-free 3D printing of shells using the patching method","Automation in Construction"],
+["j",2021,"Oval R., Mesnil R., Van Mele T., Block P. and Baverel O.","Topology finding of two-colour patterns for structural design","Computer-Aided Design"],
+["j",2019,"Oval R., Rippmann M., Mesnil R., Van Mele T., Baverel O. and Block P.","Feature-based topology finding of patterns for shell structures","Automation in Construction"],
+["b",2023,"Nourian P., Azadi S. and Oval R.","Generative design in architecture: from mathematical optimization to grammatical customization","In Kyratsis P., Manavis A., Davim J.P. (eds), Computational Design and Digital Manufacturing, Management and Industrial Engineering, Springer"],
+["b",2021,"Oval R. et al.","Automating construction","In Orr J., Ibell T., Smith C., Cooke M. (eds), Design for zero, IStructE Ltd"],
+["c",2025,"Ferragu L., Rebeck J. and Oval R.","Parametric Study of the Mechanical Behaviour of Membrane Tensegrity","Proceedings of the International Conference on Structures and Architecture"],
+["c",2025,"Al Asali W., Lopez Martin A.M., Oval R., Gaspar O., Lara Bocanegra A.J., Majano Majano M.A. and Adriaenssens S.","Structural Interlaced Carpentry Domes","Proceedings of the International Conference on Structures and Architecture"],
+["c",2024,"Oval R.","Nervi Puzzle - A topologically reconfigurable modular ribbed floor","Proceedings of the International Association for Shell and Spatial Structures Symposium, Zurich"],
+["c",2023,"Gaspar O., Paris V., Herrera F., Oval R., Olivieri C., Al Asali W., Beghini A. and Adriaenssens S.","The new role of craft: Angelus Novus Vault","Proceedings of ACADIA"],
+["c",2023,"Nuh M., Oval R. and Orr J.","The design and development of a novel demountable and reconfigurable segmented thin-shell concrete flooring system","Eighth International Symposium on Life-Cycle Civil Engineering, Milan"],
+["c",2022,"Nuh M., Oval R. and Orr J.","ARCS: Automated Robotic Concrete Spraying for the fabrication of variable thickness doubly curved shells","Proceedings of the Third RILEM International Conference on Concrete and Digital Fabrication, Loughborough"],
+["c",2022,"Motamedi M., Nazarian S., Mesnil R., Oval R. and Baverel O.","Design Grammar of Scaffold-Free 3D Printed Shells","6th Residential Building Design & Construction Conference, Penn State"],
+["c",2021,"Oval R., Costa E., Nuh M., Thomas-McEwen D., Orr J. and Shepherd P.","A path towards off-site automated fabrication of segmented concrete shells as building floors","Proceedings of the International Association for Shell and Spatial Structures Symposium, Surrey"],
+["c",2021,"Costa E., Oval R., Shepherd P. and Orr J.","Fabrication-aware parametric design of segmented concrete shells","Proceedings of the International Association for Shell and Spatial Structures Symposium, Surrey"],
+["c",2021,"Motamedi M., Baverel O., Mesnil R. and Oval R.","Scaffold-free robotic 3D-printing of a double-layer clay shell","Proceedings of the International Association for Shell and Spatial Structures Symposium, Surrey"],
+["c",2021,"Walia K., Oval R. and Baverel O.","F.A.B Shell (Fabric – Arch – Base Shell): Concrete shell building using fabric membranes and telescopic arches as formwork","Proceedings of the International Association for Shell and Spatial Structures Symposium, Surrey"],
+["c",2020,"Costa E., Shepherd P., Ibell T., Orr J. and Oval R.","Automating Concrete Construction: digital design of non-prismatic reinforced concrete beams","Proceedings of the Second RILEM International Conference on Concrete and Digital Fabrication, Eindhoven"],
+["c",2020,"Oval R., Costa E., Thomas-McEwen D., Spadea S., Orr J. and Shepherd P.","Automated framework for the optimisation of spatial layouts for concrete structures reinforced with robotic filament winding","Proceedings of the International Symposium on Automation and Robotics in Construction, Kitakyushu"],
+["c",2019,"Oval R., Mesnil R., Rippmann M., Van Mele T., Block P. and Baverel O.","Rule-based topology finding of patterns towards multi-objective structural design","Proceedings of the International Association for Shell and Spatial Structures Symposium, Barcelona"],
+["c",2019,"Motamedi M., Oval R., Carneau P. and Baverel O.","Supportless 3D-printing of shells: adaptation of ancient vaulting techniques to digital fabrication","Proceedings of the Design Modelling Symposium, Berlin"],
+["c",2018,"Oval R., Rippmann M., Mesnil R., Van Mele T., Baverel O. and Block P.","Topology finding of structural patterns","Proceedings of the Advances in Architectural Geometry Conference, Gothenburg"],
+["c",2017,"Oval R., Rippmann M., Van Mele T., Baverel O. and Block P.","Patterns for masonry vault design","Proceedings of the International Association for Shell and Spatial Structures Symposium, Hamburg"],
+["t",2019,"Oval R.","Topology finding of patterns for structural design","Doctoral dissertation, Université Paris-Est"],
+["t",2016,"Oval R.","Interactive mesh design - Force patterns for masonry vault form finding","Master's thesis, Ecole des Ponts ParisTech"]
+];
+var TYPES={j:"Journal article",b:"Book chapter",c:"Conference paper",t:"Thesis"};
+var FILTERS=[["all","All"],["j","Journal"],["b","Chapters"],["c","Conference"],["t","Theses"]];
+var ftype="all",q="";
+function el(tag,attrs){
+  var e=document.createElement(tag),k,i;
+  for(k in (attrs||{}))e.setAttribute(k,attrs[k]);
+  for(i=2;i<arguments.length;i++)e.append(arguments[i]);
+  return e;
+}
+function authorsNode(s){
+  var frag=document.createDocumentFragment();
+  s.split("Oval R.").forEach(function(part,i){
+    if(i>0)frag.appendChild(el("strong",null,"Oval R."));
+    frag.appendChild(document.createTextNode(part));
+  });
+  return frag;
+}
+function countOf(k){return k==="all"?PUBS.length:PUBS.filter(function(p){return p[0]===k;}).length;}
+function renderControls(){
+  var seg=document.getElementById("pubFilters");
+  seg.replaceChildren();
+  FILTERS.forEach(function(fl){
+    var b=el("button",{type:"button","aria-pressed":String(ftype===fl[0])},fl[1],el("span",null,String(countOf(fl[0]))));
+    b.addEventListener("click",function(){ftype=fl[0];renderControls();renderList();});
+    seg.appendChild(b);
+  });
+}
+function item(r){
+  return el("li",{"class":"pub"},
+    el("div",{"class":"au"},authorsNode(r[2])),
+    el("h3",{"class":"ti"},r[3]),
+    el("div",{"class":"ve"},r[4]),
+    el("div",{"class":"meta"},
+      el("span",{"class":"tag"},TYPES[r[0]]),
+      el("a",{href:"https://scholar.google.com/scholar?q="+encodeURIComponent(r[3]),target:"_blank",rel:"noopener"},"Find on Scholar ↗")));
+}
+function renderList(){
+  var list=document.getElementById("pubList");
+  list.replaceChildren();
+  var needle=q.trim().toLowerCase();
+  var rows=PUBS.filter(function(p){
+    return (ftype==="all"||p[0]===ftype)&&(!needle||(p[1]+" "+p[2]+" "+p[3]+" "+p[4]).toLowerCase().indexOf(needle)>=0);
+  });
+  document.getElementById("pubCount").textContent=rows.length+" of "+PUBS.length+" shown";
+  var years=rows.map(function(r){return r[1];}).filter(function(y,i,a){return a.indexOf(y)===i;}).sort(function(a,b){return b-a;});
+  years.forEach(function(y){
+    var ol=el("ol",{"class":"pubs"});
+    rows.filter(function(r){return r[1]===y;}).forEach(function(r){ol.appendChild(item(r));});
+    list.appendChild(el("section",{"class":"year"},el("h2",null,String(y)),ol));
+  });
+  if(!rows.length)list.appendChild(el("p",{"class":"empty"},"No publication matches. Clear the search or pick another type."));
+}
+document.getElementById("pubSummary").textContent=PUBS.length+" publications: "+countOf("j")+" journal articles, "+countOf("b")+" book chapters, "+countOf("c")+" conference papers and "+countOf("t")+" theses.";
+document.getElementById("pubSearch").addEventListener("input",function(e){q=e.target.value;renderList();});
+renderControls();
+renderList();
+</script>
+
+</body>
+</html>
