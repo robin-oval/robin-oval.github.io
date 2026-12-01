@@ -57,9 +57,11 @@ nav a:hover{color:var(--ink)}
 nav a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--comp)}
 
 /* about */
-.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:40px 56px;align-items:center;padding-block:56px 52px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:36px;padding-block:56px 52px}
+.hero figure{margin-top:36px}
+.hero figure{max-width:none}
 .hero h1{font-size:clamp(36px,5.2vw,60px);line-height:1.04;letter-spacing:-.015em;font-weight:350;margin:14px 0 22px}
-.lead{font-size:18px;line-height:1.62;max-width:62ch}
+.lead{font-size:18px;line-height:1.62;max-width:none}
 .lead + .lead{margin-top:14px;color:var(--ink-soft);font-size:16.5px}
 .links{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;font:500 13px/1.4 var(--mono)}
 .hero .art{max-width:440px;margin-inline:auto}
@@ -192,6 +194,9 @@ details.more summary:focus-visible{outline:2px solid var(--tens);outline-offset:
   .tile-body{padding:18px 16px 20px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media (min-width:1000px){
+  .hero h1{font-size:min(42px,calc((100vw - 40px)/26));white-space:nowrap}
+}
 </style>
 </head>
 <body>
@@ -199,7 +204,7 @@ details.more summary:focus-visible{outline:2px solid var(--tens);outline-offset:
 
 <header class="site">
   <div class="wrap bar">
-    <a class="brand" href="#about"><span class="brand-name">Robin Oval</span><span class="brand-sub">Structural engineering · COmputational design</span></a>
+    <a class="brand" href="#about"><span class="brand-name">Robin Oval, PhD</span><span class="brand-sub">Structural engineering · Computational design · Automation </span></a>
     <nav aria-label="Pages">
       <a href="#about" data-page="about">About</a>
       <a href="#practice" data-page="practice">Practice</a>
@@ -221,10 +226,11 @@ details.more summary:focus-visible{outline:2px solid var(--tens);outline-offset:
         <a href="https://scholar.google.com/citations?user=a37OUJoAAAAJ&hl=en" target="_blank" rel="noopener">Scholar ↗</a>
         <a href="https://github.com/robin-oval" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
+      <figure>
+        <img src="balloons.png" alt="Balloons and singular pentagon" style="width:100%;height:auto;display:block">
+      </figure>
     </div>
-    <figure>
-      <img src="balloons.png" alt="Balloons and singular pentagon" style="width:100%;height:auto;display:block">
-    </figure>
+
   </div>
 
   <div class="block">
@@ -232,8 +238,8 @@ details.more summary:focus-visible{outline:2px solid var(--tens);outline-offset:
       <h2>Curriculum</h2>
       <div>
         <dl class="facts">
-          <dt>PhD</dt><dd>Structural design · Ecole des Ponts & ETH Zurich · 2016-2019</dd>
-          <dt>Dipl. Ing.</dt><dd>Civil engineering, structures, architecture · Ecole des Ponts · 2012-2016</dd>
+          <dt>PhD</dt><dd>Structural Design · Ecole des Ponts & ETH Zurich · 2016-2019</dd>
+          <dt>Dipl. Ing.</dt><dd>Civil Engineering - Structures & Architecture · Ecole des Ponts · 2012-2016</dd>
           <dt>Undergrad</dt><dd>Physics & Chemistry · Lycée Saint-Louis · 2010-2012</dd>
         </dl>
       </div>
@@ -246,12 +252,10 @@ details.more summary:focus-visible{outline:2px solid var(--tens);outline-offset:
 <section class="page" data-page="practice" hidden>
   <div class="wrap page-head">
     <span class="eyebrow">Practice</span>
-    <h1>From the design office to built demonstrators</h1>
-    <p>Research ideas are tested in structures that get built and in software that others can use. This page gathers built projects, engineering practice, open-source tools and exchanges with industry.</p>
   </div>
 
     <div class="wrap">
-  <h2 style="font-size:26px;margin-bottom:16px">Key research experience</h2>
+  <h2 style="font-size:26px;margin-bottom:16px">Key practice experience</h2>
   <ol class="ledger" style="margin-bottom:48px">
     <li><span class="yr">2014–2015</span><div><div class="lt">Bollinger + Grohmann · Frankfurt, Germany</div><div class="lm">Structural engineering intern.</div></div></li>
   </ol>
@@ -260,10 +264,9 @@ details.more summary:focus-visible{outline:2px solid var(--tens);outline-offset:
     <div class="block"><div class="wrap split">
     <h2>Design projects</h2>
     <div>
-      <p class="lm-p">Structural engineering trainee at Bollinger + Grohmann Ingenieure, Frankfurt, from August 2014 to July 2015.</p>
       <ol class="ledger">
-        <li><span class="yr">2015</span><div><div class="lt">JMO2 European Commission</div><div class="lm">KSP Jürgen Engel Architekten, Luxembourg.</div></div></li>
-        <li><span class="yr">2014–2015</span><div><div class="lt">Parkapartments am Belvedere</div><div class="lm">Renzo Piano Building Workshop, Vienna, Austria.</div></div></li>
+        <li><span class="yr">2015</span><div><div class="lt">JMO2 European Commission · Luxembourg City, Luxembourg</div><div class="lm">By KSP Jürgen Engel Architekten. While at B+G. <a href="https://www.bollinger-grohmann.com/en.projects.european-commission.html" target="_blank" rel="noopener">More info.</a></div></div></li>
+        <li><span class="yr">2014–2015</span><div><div class="lt">Parkapartments am Belvedere · Vienna, Austria</div><div class="lm">By Renzo Piano Building Workshop. While at B+G. <a href="https://www.bollinger-grohmann.com/en.projects.parkapartments-am-belvedere.html?language=en" target="_blank" rel="noopener">More info.</a></div></div></li>
       </ol>
     </div>
   </div></div>
@@ -271,11 +274,11 @@ details.more summary:focus-visible{outline:2px solid var(--tens);outline-offset:
   <div class="block"><div class="wrap split">
     <h2>Research demonstrators</h2>
     <ol class="ledger">
-      <li><span class="yr">2025</span><div><div class="lt">Alternative Skies</div><div class="lm">Architecture Biennale, Venice, Italy. Structural engineering and pattern design of floor systems based on structural crafts. Exhibition led by Wesam Al Asali, IE University.</div></div></li>
-      <li><span class="yr">2024</span><div><div class="lt">Lazo</div><div class="lm">Structural Crafts, Segovia, Spain. Structural engineering and construction method of a timber gridshell. Physical demonstrator led by Wesam Al Asali, IE University.</div></div></li>
-      <li><span class="yr">2023</span><div><div class="lt">Angelus Novus</div><div class="lm">Venice, Italy. Pattern design and augmented construction of a masonry vault. Shown at the European Cultural Centre's Time Space Existence exhibition, where it won the University Project category.</div></div></li>
-      <li><span class="yr">2023</span><div><div class="lt">innixAR</div><div class="lm">Structural Crafts, Segovia, Spain. Conceptual design, pattern and form finding, and augmented construction of a masonry vault. Physical demonstrator of the scafFree project, led by Wesam Al Asali.</div></div></li>
-      <li><span class="yr">2022</span><div><div class="lt">The OAK</div><div class="lm">ACORN, Cambridge, UK. Conceptual design, automated fabrication and construction of a concrete shell. Large-scale demonstrator of the ACORN project. Concrete Coolest Award 2021 from IStructE and fibUK, and finalist in the Wild Card category of The Engineer Awards 2022.</div></div></li>
+      <li><span class="yr">2025</span><div><div class="lt">Alternative Skies · Venice, Italy</div><div class="lm">Exhibition at the Architecture Biennale from the Structural Crafts Project. <a href="https://www.labiennale.org/en/architecture/2025/natural/alternative-skies" target="_blank" rel="noopener">More info.</a></div></div></li>
+      <li><span class="yr">2024</span><div><div class="lt">Lazo · Segovia, Spain</div><div class="lm">Timber gridshell from the Structural Crafts Project. <a href="https://link.springer.com/article/10.1007/s44150-025-00137-3" target="_blank" rel="noopener">More info.</a></div></div></li>
+      <li><span class="yr">2023</span><div><div class="lt">Angelus Novus · Venice, Italy</div><div class="lm">Masonry vault pavilion at the European Cultural Centre. <a href="https://timespaceexistence.com/events/angelus-novus/" target="_blank" rel="noopener">More info.</a></div></div></li>
+      <li><span class="yr">2023</span><div><div class="lt">innixAR · Segovia, Spain</div><div class="lm">Masonry vault demonstrator from the scafFree project. <a href="https://www.youtube.com/watch?v=tVPdpZ50k3A" target="_blank" rel="noopener">More info.</a></div></div></li>
+      <li><span class="yr">2022</span><div><div class="lt">The OAK · Cambridge, United Kingdom</div><div class="lm">Vaulted concrete floor from the ACORN project. <a href="https://automated.construction/demo-overview" target="_blank" rel="noopener">More info.</a></div></div></li>
     </ol>
   </div></div>
 
