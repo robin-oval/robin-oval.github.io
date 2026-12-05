@@ -88,9 +88,6 @@ nav a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--comp)}
 .tile-body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1;min-width:0}
 .tile h3{font-size:26px;line-height:1.15}
 .themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding-bottom:40px}
-.ph{aspect-ratio:4/3;display:grid;place-items:center;background:var(--paper);border-bottom:1px solid var(--line);font:400 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
-
-
 
 /* ledgers (practice, teaching) */
 .pubhead{border-top:1px solid var(--line);padding-block:48px 24px;margin-top:8px}
@@ -232,7 +229,7 @@ nav a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--comp)}
     <div class="themes">
 
       <article class="tile">
-        <div class="ph">Placeholder image</div>
+        <img src="topology.png" alt="Network" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;border-bottom:1px solid var(--line)">
         <div class="tile-body">
           <h3>Computational design</h3>
           <ul class="chips"><li>topology finding</li><li>funicular form finding</li><li>structural optimisation</li></ul>
@@ -240,18 +237,18 @@ nav a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--comp)}
       </article>
 
       <article class="tile">
-        <div class="ph">Placeholder image</div>
+        <img src="robotic.png" alt="Robot" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;border-bottom:1px solid var(--line)">
         <div class="tile-body">
           <h3>Digital construction</h3>
-          <ul class="chips"><li>robotic fabrication</li><li>augmented craft</li><li>scaffold-free building</li></ul>
+          <ul class="chips"><li>robotic fabrication</li><li>augmented craft</li><li>falsework-free construction</li></ul>
         </div>
       </article>
 
       <article class="tile">
-        <div class="ph">Placeholder image</div>
+        <img src="circular.png" alt="Circle" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;border-bottom:1px solid var(--line)">
         <div class="tile-body">
           <h3>Circular construction</h3>
-          <ul class="chips"><li>reconfigurable structures</li><li>demountable systems</li><li>low-carbon floors</li></ul>
+          <ul class="chips"><li>design for disassembly</li><li>modular construction</li><li>reconfigurable systems</li></ul>
         </div>
       </article>
 
@@ -281,23 +278,24 @@ nav a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--comp)}
 <section class="page" data-page="teaching" hidden>
   <div class="wrap page-head">
     <span class="eyebrow">Teaching</span>
-    <h1>Learning structural design by making</h1>
-    <p>Courses, workshops and supervision for engineers and architects at Ecole des Ponts, TU Delft, the University of Cambridge and ETH Zurich. Teaching centres on funicular form finding, structural topology, parametric analysis and physical prototyping.</p>
   </div>
 
   <div class="wrap">
   <h2 style="font-size:26px;margin-bottom:16px">Key teaching experience</h2>
   <ol class="ledger" style="margin-bottom:48px">
     <li><span class="yr">Since 2016</span><div><div class="lt">Ecole des Ponts · Greater Paris, France</div><div class="lm">Lecturer.</div></div></li>
-    <li><span class="yr">2023–2025</span><div><div class="lt">TU Delft · Delft, Rotterdam</div><div class="lm">Assistant professor, Structural Design Group.</div></div></li>
+    <li><span class="yr">2023–2025</span><div><div class="lt">TU Delft · Delft, The Netherlands</div><div class="lm">Assistant professor, Structural Design Group.</div></div></li>
   </ol>
 </div>
 
   <div class="block"><div class="wrap split">
     <h2>Main topics</h2>
     <ol class="ledger">
-      <li><span class="yr">Since 2016</span><div><div class="lt">COAST Advanced Structural Design <span class="lv">M.Eng</span></div><div class="lm">Ecole des Ponts ParisTech. Lecturer in funicular form finding.</div></div></li>
-  </ol>
+      <li><span class="yr">Mechanics</span><div><div class="lt">Structural analysis<div class="lm">Strength, stiffness, stability.</div></div></li>
+      <li><span class="yr">Design</span><div><div class="lt">The art of structures<div class="lm">Projects, studios, jurys.</div></div></li>
+      <li><span class="yr">Geometry</span><div><div class="lt">Form follows force<div class="lm">Surfaces, meshes, topology, form finding.</div></div></li>
+      <li><span class="yr">Computation</span><div><div class="lt">Numerical methods<div class="lm">Finite element analysis, numerical optimization.</div></div></li>
+    </ol>
   </div></div>
 
 
@@ -306,7 +304,7 @@ nav a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--comp)}
     <h2>Education projects</h2>
     <div>
       <ol class="ledger">
-        <li><span class="yr">Nov 2024</span><div><div class="lt">TU Delft Open Science Days</div><div class="lm">Educational material on the mechanics of structures.</div></div></li>
+        <li><span class="yr">2024-2025</span><div><div class="lt">Learning by making in structural engineering design · TU Delft</div><div class="lm">Educational material on the mechanics of structures.</div></div></li>
       </ol>
     </div>
   </div></div>
